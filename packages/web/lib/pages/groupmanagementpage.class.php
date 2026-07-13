@@ -226,7 +226,18 @@ class GroupManagementPage extends FOGPage
             . 'value="'
             . Initiator::e(filter_input(INPUT_POST, 'dev'))
             . '" class="groupdev-input form-control" '
-            . 'id="dev"/>'
+            . 'id="dev" placeholder="'
+            . _('Disk serial preferred')
+            . '" title="'
+            . _('Preferred target disk for hosts in this group. Use the disk '
+                . 'serial (recommended), size in bytes if unique, WWN, UUID, '
+                . 'or device path. USB and removable disks are never imaged. '
+                . 'When set, only this disk is imaged.')
+            . '"/>'
+            . '<span class="help-block">'
+            . _('Prefer disk serial. USB/removable disks are never imaged; '
+                . 'when set, only this disk is targeted.')
+            . '</span>'
             . '</div>',
             '<label for="addgroup">'
             . _('Make changes?')
@@ -509,7 +520,18 @@ class GroupManagementPage extends FOGPage
             . '<input type="text" name="dev" id="dev" '
             . 'class="form-control" value="'
             . Initiator::e($dev)
+            . '" placeholder="'
+            . _('Disk serial preferred')
+            . '" title="'
+            . _('Preferred target disk for hosts in this group. Use the disk '
+                . 'serial (recommended), size in bytes if unique, WWN, UUID, '
+                . 'or device path. USB and removable disks are never imaged. '
+                . 'When set, only this disk is imaged.')
             . '"/>'
+            . '<span class="help-block">'
+            . _('Prefer disk serial. USB/removable disks are never imaged; '
+                . 'when set, only this disk is targeted.')
+            . '</span>'
             . '</div>',
             '<label for="bootTypeExit">'
             . _('Group Bios Exit Type')

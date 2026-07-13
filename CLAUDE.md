@@ -14,6 +14,13 @@
 > differ (see below). Do **not** assume 1.6 patterns or file paths apply here. Fixes often need
 > to be ported between the two branches by hand, not merged.
 
+## WCSD FOS policy
+
+Imaging disk selection is enforced in the sibling **wcsdfos** repo (`ambiancesb/wcsdfos`), not in PHP.
+The installer downloads FOS from that fork. Policy: skip USB/removable; prefer Host Primary Disk
+(`fdrive` / `kernelDevice`) exclusively when set. Rebuild/publish inits with
+`wcsdfos/build-patched-release.sh` (or the `publish-wcsd-release` GitHub Action).
+
 ## What This Is
 
 FOG Project is an open-source network imaging and endpoint management system. It allows IT administrators to deploy OS images to computers over PXE boot, manage client hosts, schedule tasks, push snapins (software packages), manage printers, track users, and run background replication/multicast services.

@@ -505,7 +505,18 @@ class HostManagementPage extends FOGPage
             . '</label>' => '<div class="input-group">'
             . '<input type="text" name="dev" value="'
             . Initiator::e(filter_input(INPUT_POST, 'dev'))
-            . '" id="dev" class="form-control"/>'
+            . '" id="dev" class="form-control" placeholder="'
+            . _('Disk serial preferred')
+            . '" title="'
+            . _('Preferred target disk. Use the disk serial (recommended), '
+                . 'size in bytes if unique, WWN, UUID, or device path '
+                . '(e.g. /dev/nvme0n1). USB and removable disks are never '
+                . 'imaged. When set, only this disk is imaged.')
+            . '"/>'
+            . '<span class="help-block">'
+            . _('Prefer disk serial. USB/removable disks are never imaged; '
+                . 'when set, only this disk is targeted.')
+            . '</span>'
             . '</div>',
             '<label for="bootTypeExit">'
             . _('Host Bios Exit Type')
@@ -1184,7 +1195,18 @@ class HostManagementPage extends FOGPage
             . '<input type="text" name="dev" id="dev" '
             . 'class="form-control" value="'
             . Initiator::e($dev)
+            . '" placeholder="'
+            . _('Disk serial preferred')
+            . '" title="'
+            . _('Preferred target disk. Use the disk serial (recommended), '
+                . 'size in bytes if unique, WWN, UUID, or device path '
+                . '(e.g. /dev/nvme0n1). USB and removable disks are never '
+                . 'imaged. When set, only this disk is imaged.')
             . '"/>'
+            . '<span class="help-block">'
+            . _('Prefer disk serial. USB/removable disks are never imaged; '
+                . 'when set, only this disk is targeted.')
+            . '</span>'
             . '</div>',
             '<label for="bootTypeExit">'
             . _('Host Bios Exit Type')

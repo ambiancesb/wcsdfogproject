@@ -1,4 +1,13 @@
-# FOGProject starting point
+# FOGProject starting point (WCSD fork)
+
+## WCSD imaging policy
+
+This fork installs FOS kernels/inits from [ambiancesb/wcsdfos](https://github.com/ambiancesb/wcsdfos) instead of upstream FOGProject/fos. That FOS build:
+
+- Never images USB or other removable/portable disks
+- When **Host Primary Disk** (or Group Primary Disk / `FOG_NONREG_DEVICE`) is set, images **only** that matched disk
+
+Set Host Primary Disk to the disk **serial** when possible.
 
 ## Introduction
 

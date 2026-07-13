@@ -2339,9 +2339,20 @@ downloadfiles() {
     local copypath=""
     dots "Downloading kernel, init and fog-client binaries"
     clientVer="$(awk -F\' /"define\('FOG_CLIENT_VERSION'[,](.*)"/'{print $4}' ../packages/web/lib/fog/system.class.php | tr -d '[[:space:]]')"
-    fosURL="https://github.com/FOGProject/fos/releases/download"
-    fosLatestURL="https://github.com/FOGProject/fos/releases/latest/download"
+    # WCSD uses patched FOS (skip USB/removable; Host Primary Disk exclusive).
+    # Upstream FOGProject/fos kernels are republished; inits include WCSD funcs.sh.
+    fosURL="https://github.com/ambiancesb/wcsdfos/releases/download"
+    fosLatestURL="https://github.com/ambiancesb/wcsdfos/releases/latest/download"
     fogclientURL="https://github.com/FOGProject/fog-client/releases/download"
+    # Prefer a local WCSD FOS dist (sibling clone or WCSD_FOS_DIST) when present.
+    local fosLocal=""
+    if [[ -n ${WCSD_FOS_DIST} && -f ${WCSD_FOS_DIST}/init.xz ]]; then
+        fosLocal="${WCSD_FOS_DIST}"
+    elif [[ -f ../wcsdfos/dist/init.xz ]]; then
+        fosLocal="../wcsdfos/dist"
+    elif [[ -f ../../wcsdfos/dist/init.xz ]]; then
+        fosLocal="../../wcsdfos/dist"
+    fi
     [[ ! -d ../tmp/  ]] && mkdir -p ../tmp/ >/dev/null 2>&1
     cwd=$(pwd)
     cd ../tmp/
@@ -2357,6 +2368,30 @@ downloadfiles() {
         hashfile="${filename}.sha256"
         baseurl=$(dirname -- "$url")
         hashurl="${baseurl}/${hashfile}"
+        # Copy from local WCSD FOS dist when available (FOS artifacts only).
+        local fosSrc=""
+        if [[ -n $fosLocal ]]; then
+            if [[ $fosLocal = /* && -f ${fosLocal}/${filename} ]]; then
+                fosSrc="${fosLocal}/${filename}"
+            elif [[ -f ${cwd}/${fosLocal}/${filename} ]]; then
+                fosSrc="${cwd}/${fosLocal}/${filename}"
+            fi
+        fi
+        if [[ -n $fosSrc ]]; then
+            local fosDir
+            fosDir=$(dirname -- "$fosSrc")
+            cp -f "${fosSrc}" "./${filename}" >>$error_log 2>&1
+            if [[ -f ${fosDir}/${hashfile} ]]; then
+                cp -f "${fosDir}/${hashfile}" "./${hashfile}" >>$error_log 2>&1
+            else
+                sha256sum "${filename}" | awk '{print $1"  "$2}' > "${hashfile}"
+            fi
+            sha256sum --check "${hashfile}" >>$error_log 2>&1
+            checksum=$?
+            if [[ $checksum -eq 0 ]]; then
+                continue
+            fi
+        fi
         # make sure we download the most recent hash file to start with
         if [[ -f $hashfile ]]; then
             rm -f $hashfile
