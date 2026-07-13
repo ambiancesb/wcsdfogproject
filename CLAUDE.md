@@ -18,8 +18,13 @@
 
 Imaging disk selection is enforced in the sibling **wcsdfos** repo (`ambiancesb/wcsdfos`), not in PHP.
 The installer downloads FOS from that fork. Policy: skip USB/removable; prefer Host Primary Disk
-(`fdrive` / `kernelDevice`) exclusively when set. Rebuild/publish inits with
+(`fdrive` / `kernelDevice`) exclusively when set; otherwise auto-detect the OS boot disk via EFI
+BootOrder/ESP. Rebuild/publish inits with
 `wcsdfos/build-patched-release.sh` (or the `publish-wcsd-release` GitHub Action).
+
+Human-oriented forker docs: [docs/WCSD.md](docs/WCSD.md). Changelogs: [CHANGELOG.md](CHANGELOG.md)
+and `wcsdfos/CHANGELOG.md`. Decision record: `wcsdfos/docs/adr/0008-wcsd-primary-boot-disk-only.md`.
+Grep marker for patches: `WCSD:`.
 
 ## What This Is
 

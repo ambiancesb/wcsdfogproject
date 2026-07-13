@@ -1,6 +1,14 @@
 FOG Project Release Notes
 =========================
 
+# WCSD fork notes
+
+Department fork of FOG 1.5.x. See [CHANGELOG.md](CHANGELOG.md) and
+[docs/WCSD.md](docs/WCSD.md) for WCSD-specific changes.
+
+Imaging disk selection (no USB; Host Primary Disk exclusive; OS boot auto-detect)
+is implemented in the sibling **wcsdfos** project, not in this tree’s PHP.
+
 * [FOG 1.5.10](#fog-1510)
 * [FOG 1.5.10 revisions](##fog-1510-revisions)
 * [FOG 1.5.9](#fog-159)

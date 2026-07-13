@@ -2714,9 +2714,10 @@ $this->schema[] = array(
     "INSERT IGNORE INTO `globalSettings` "
     . "(`settingKey`, `settingDesc`, `settingValue`, `settingCategory`) "
     . "VALUES "
-    . "('FOG_NONREG_DEVICE','This setting defines a target disk to "
-    . "apply an image to specifically for non-registered hosts. "
-    . "If not set, a disk will be selected by the init.',"
+    . "('FOG_NONREG_DEVICE','WCSD: Target disk for non-registered hosts "
+    . "(serial preferred). If empty, FOS auto-detects the OS boot disk "
+    . "and never images USB/removable disks. Same semantics as Host "
+    . "Primary Disk / fdrive.',"
     . "'','Non-Registered Host Image')",
 );
 // 178

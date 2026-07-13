@@ -2,6 +2,12 @@
 
 Thanks for taking the time to check out this document and consider contributing! You are very welcome to go ahead.
 
+> **WCSD department fork:** policy and related-repo notes live in
+> [docs/WCSD.md](docs/WCSD.md) and [CHANGELOG.md](CHANGELOG.md). Disk selection
+> changes belong in the sibling **wcsdfos** repo, not this PHP tree. Prefer the
+> marker `WCSD:` in comments when you add fork-specific patches so others can
+> `rg 'WCSD:'`.
+
 Below you'll find information on how the FOG Project is structured and how to contribute to it. These are mostly guidelines, not hard rules. Use your best judgment, and feel free to propose changes to this document and to the project as a whole.
 
 #### Table Of Contents

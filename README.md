@@ -1,13 +1,25 @@
 # FOGProject starting point (WCSD fork)
 
+> **Department fork.** Upstream FOG Project documentation below still applies.
+> WCSD imaging policy, related repos, and forker notes:
+> **[docs/WCSD.md](docs/WCSD.md)** · **[CHANGELOG.md](CHANGELOG.md)**
+
 ## WCSD imaging policy
 
 This fork installs FOS kernels/inits from [ambiancesb/wcsdfos](https://github.com/ambiancesb/wcsdfos) instead of upstream FOGProject/fos. That FOS build:
 
 - Never images USB or other removable/portable disks
 - When **Host Primary Disk** (or Group Primary Disk / `FOG_NONREG_DEVICE`) is set, images **only** that matched disk
+- Otherwise auto-detects the **OS boot disk** (EFI BootCurrent/BootOrder or EFI System Partition)
 
-Set Host Primary Disk to the disk **serial** when possible.
+Set Host Primary Disk to the disk **serial** only when you need to override auto-detection.
+
+Recommended layout when cloning:
+
+```text
+…/wcsdfogproject/     # this repo
+…/wcsdfos/            # sibling FOS fork (disk selection)
+```
 
 ## Introduction
 

@@ -1,0 +1,31 @@
+# WCSD FOG changelog
+
+Department-specific changes on top of upstream [FOGProject/fogproject](https://github.com/FOGProject/fogproject) (1.5.x / `WCSD-FOG-*` branches).
+
+Imaging policy is enforced in the sibling [wcsdfos](https://github.com/ambiancesb/wcsdfos) repo. See that project’s `CHANGELOG.md` and `docs/adr/0008-wcsd-primary-boot-disk-only.md` for FOS details.
+
+Search the tree for the marker `WCSD:` to find patched call sites.
+
+## [Unreleased] — WCSD-FOG-0.1.0.a
+
+### Imaging / FOS integration
+
+- Installer downloads kernels/inits from `ambiancesb/wcsdfos` instead of `FOGProject/fos`.
+- Prefers a local sibling `wcsdfos/dist/` (or `WCSD_FOS_DIST`) when GitHub releases are unavailable.
+- Host/Group **Primary Disk** UI help: prefer disk serial; empty = FOS auto-detects OS boot disk; USB never imaged.
+
+### Documentation
+
+- README / CLAUDE.md: WCSD imaging policy and related-repo layout.
+- `docs/WCSD.md`: forker guide (clone pairs, rebuild/publish FOS, policy summary).
+- This changelog and a WCSD section in `Release Notes.MD`.
+
+### Files touched (this fork)
+
+| Path | Change |
+|------|--------|
+| `lib/common/functions.sh` | FOS download URLs + local dist fallback |
+| `packages/web/lib/pages/hostmanagementpage.class.php` | Primary Disk help text |
+| `packages/web/lib/pages/groupmanagementpage.class.php` | Primary Disk help text |
+| `packages/web/commons/schema.php` | `FOG_NONREG_DEVICE` help aligns with WCSD policy |
+| `README.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `docs/WCSD.md`, `CHANGELOG.md`, `Release Notes.MD` | Docs |

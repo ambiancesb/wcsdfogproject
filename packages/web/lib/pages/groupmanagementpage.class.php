@@ -219,6 +219,7 @@ class GroupManagementPage extends FOGPage
             . '" class="groupargs-input form-control" '
             . 'id="args"/>'
             . '</div>',
+            // WCSD: Group Primary Disk — same policy as host (docs/WCSD.md)
             '<label for="dev">'
             . _('Group Primary Disk')
             . '</label>' => '<div class="input-group">'
@@ -229,13 +230,14 @@ class GroupManagementPage extends FOGPage
             . 'id="dev" placeholder="'
             . _('Disk serial preferred')
             . '" title="'
-            . _('Preferred target disk for hosts in this group. Use the disk '
-                . 'serial (recommended), size in bytes if unique, WWN, UUID, '
-                . 'or device path. USB and removable disks are never imaged. '
-                . 'When set, only this disk is imaged.')
+            . _('Preferred target disk for hosts in this group. Optional '
+                . 'override: disk serial (recommended). If empty, FOS '
+                . 'auto-detects the OS boot disk. USB/removable disks are '
+                . 'never imaged. When set, only this disk is imaged.')
             . '"/>'
             . '<span class="help-block">'
-            . _('Prefer disk serial. USB/removable disks are never imaged; '
+            . _('Prefer disk serial to pin a disk. If empty, FOS auto-detects '
+                . 'the OS boot disk (EFI). USB/removable disks are never imaged; '
                 . 'when set, only this disk is targeted.')
             . '</span>'
             . '</div>',
@@ -514,6 +516,7 @@ class GroupManagementPage extends FOGPage
             . Initiator::e($args)
             . '"/>'
             . '</div>',
+            // WCSD: keep in sync with group add Primary Disk help / docs/WCSD.md
             '<label for="dev">'
             . _('Group Primary Disk')
             . '</label>' => '<div class="input-group">'
@@ -523,13 +526,14 @@ class GroupManagementPage extends FOGPage
             . '" placeholder="'
             . _('Disk serial preferred')
             . '" title="'
-            . _('Preferred target disk for hosts in this group. Use the disk '
-                . 'serial (recommended), size in bytes if unique, WWN, UUID, '
-                . 'or device path. USB and removable disks are never imaged. '
-                . 'When set, only this disk is imaged.')
+            . _('Preferred target disk for hosts in this group. Optional '
+                . 'override: disk serial (recommended). If empty, FOS '
+                . 'auto-detects the OS boot disk. USB/removable disks are '
+                . 'never imaged. When set, only this disk is imaged.')
             . '"/>'
             . '<span class="help-block">'
-            . _('Prefer disk serial. USB/removable disks are never imaged; '
+            . _('Prefer disk serial to pin a disk. If empty, FOS auto-detects '
+                . 'the OS boot disk (EFI). USB/removable disks are never imaged; '
                 . 'when set, only this disk is targeted.')
             . '</span>'
             . '</div>',

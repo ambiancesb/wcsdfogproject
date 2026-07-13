@@ -500,6 +500,7 @@ class HostManagementPage extends FOGPage
             . '<input type="text" name="init" value="'
             . Initiator::e(filter_input(INPUT_POST, 'init'))
             . '" id="init" class="form-control"/>',
+            // WCSD: Primary Disk — optional serial pin; empty = FOS OS-boot auto-detect (ADR-0008)
             '<label for="dev">'
             . _('Host Primary Disk')
             . '</label>' => '<div class="input-group">'
@@ -508,13 +509,15 @@ class HostManagementPage extends FOGPage
             . '" id="dev" class="form-control" placeholder="'
             . _('Disk serial preferred')
             . '" title="'
-            . _('Preferred target disk. Use the disk serial (recommended), '
-                . 'size in bytes if unique, WWN, UUID, or device path '
-                . '(e.g. /dev/nvme0n1). USB and removable disks are never '
-                . 'imaged. When set, only this disk is imaged.')
+            . _('Preferred target disk. Optional override: disk serial '
+                . '(recommended), size in bytes if unique, WWN, UUID, or '
+                . 'device path. If empty, FOS auto-detects the OS boot disk. '
+                . 'USB/removable disks are never imaged. When set, only this '
+                . 'disk is imaged.')
             . '"/>'
             . '<span class="help-block">'
-            . _('Prefer disk serial. USB/removable disks are never imaged; '
+            . _('Prefer disk serial to pin a disk. If empty, FOS auto-detects '
+                . 'the OS boot disk (EFI). USB/removable disks are never imaged; '
                 . 'when set, only this disk is targeted.')
             . '</span>'
             . '</div>',
@@ -1189,6 +1192,7 @@ class HostManagementPage extends FOGPage
             . Initiator::e($init)
             . '"/>'
             . '</div>',
+            // WCSD: keep Primary Disk help in sync with add-host / docs/WCSD.md
             '<label for="dev">'
             . _('Host Primary Disk')
             . '</label>' => '<div class="input-group">'
@@ -1198,13 +1202,15 @@ class HostManagementPage extends FOGPage
             . '" placeholder="'
             . _('Disk serial preferred')
             . '" title="'
-            . _('Preferred target disk. Use the disk serial (recommended), '
-                . 'size in bytes if unique, WWN, UUID, or device path '
-                . '(e.g. /dev/nvme0n1). USB and removable disks are never '
-                . 'imaged. When set, only this disk is imaged.')
+            . _('Preferred target disk. Optional override: disk serial '
+                . '(recommended), size in bytes if unique, WWN, UUID, or '
+                . 'device path. If empty, FOS auto-detects the OS boot disk. '
+                . 'USB/removable disks are never imaged. When set, only this '
+                . 'disk is imaged.')
             . '"/>'
             . '<span class="help-block">'
-            . _('Prefer disk serial. USB/removable disks are never imaged; '
+            . _('Prefer disk serial to pin a disk. If empty, FOS auto-detects '
+                . 'the OS boot disk (EFI). USB/removable disks are never imaged; '
                 . 'when set, only this disk is targeted.')
             . '</span>'
             . '</div>',

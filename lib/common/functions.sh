@@ -2339,12 +2339,14 @@ downloadfiles() {
     local copypath=""
     dots "Downloading kernel, init and fog-client binaries"
     clientVer="$(awk -F\' /"define\('FOG_CLIENT_VERSION'[,](.*)"/'{print $4}' ../packages/web/lib/fog/system.class.php | tr -d '[[:space:]]')"
-    # WCSD uses patched FOS (skip USB/removable; Host Primary Disk exclusive).
+    # WCSD: pull patched FOS (skip USB/removable; Primary Disk exclusive; OS boot
+    # auto-detect). Do not revert to FOGProject/fos without dropping that policy.
     # Upstream FOGProject/fos kernels are republished; inits include WCSD funcs.sh.
+    # See docs/WCSD.md and sibling wcsdfos/docs/adr/0008-wcsd-primary-boot-disk-only.md
     fosURL="https://github.com/ambiancesb/wcsdfos/releases/download"
     fosLatestURL="https://github.com/ambiancesb/wcsdfos/releases/latest/download"
     fogclientURL="https://github.com/FOGProject/fog-client/releases/download"
-    # Prefer a local WCSD FOS dist (sibling clone or WCSD_FOS_DIST) when present.
+    # WCSD: Prefer a local WCSD FOS dist (sibling clone or WCSD_FOS_DIST) when present.
     local fosLocal=""
     if [[ -n ${WCSD_FOS_DIST} && -f ${WCSD_FOS_DIST}/init.xz ]]; then
         fosLocal="${WCSD_FOS_DIST}"
@@ -2368,7 +2370,7 @@ downloadfiles() {
         hashfile="${filename}.sha256"
         baseurl=$(dirname -- "$url")
         hashurl="${baseurl}/${hashfile}"
-        # Copy from local WCSD FOS dist when available (FOS artifacts only).
+        # WCSD: Copy from local FOS dist when available (FOS artifacts only; fog-client still downloads).
         local fosSrc=""
         if [[ -n $fosLocal ]]; then
             if [[ $fosLocal = /* && -f ${fosLocal}/${filename} ]]; then
