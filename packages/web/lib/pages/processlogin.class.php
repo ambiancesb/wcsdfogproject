@@ -251,7 +251,7 @@ class ProcessLogin extends FOGPage
             . self::$foglang['Slogan']
             . '"/>';
         echo '</span>';
-        echo _('FOG Project');
+        echo htmlspecialchars(FOG_NAME, ENT_QUOTES, 'UTF-8');
         echo '</h3>';
         echo '<hr/>';
         // Username

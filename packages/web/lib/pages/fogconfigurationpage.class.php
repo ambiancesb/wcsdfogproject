@@ -36,7 +36,7 @@ class FOGConfigurationPage extends FOGPage
      */
     public function __construct($name = '')
     {
-        $this->name = _('FOG Configuration');
+        $this->name = _('WCSD FOG Configuration');
         parent::__construct($this->name);
         $this->menu = array(
             'home' => self::$foglang['Home'],
@@ -94,7 +94,7 @@ class FOGConfigurationPage extends FOGPage
      */
     public function version()
     {
-        $this->title = _('FOG Version Information');
+        $this->title = _('WCSD FOG Version Information');
         echo '<div class="col-xs-9">';
         echo '<div class="panel panel-info">';
         echo '<div class="panel-heading text-center">';
@@ -143,7 +143,7 @@ class FOGConfigurationPage extends FOGPage
             echo '<h4 class="title kernversionupdate">';
             echo $StorageNode->name;
             echo ' ';
-            echo _('FOG Version');
+            echo _('WCSD FOG Version');
             echo ': ()';
             echo '</h4>';
             echo '</a>';

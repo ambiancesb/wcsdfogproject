@@ -40,6 +40,10 @@ Changelogs:
 - `wcsdfogproject/CHANGELOG.md`
 - `wcsdfos/CHANGELOG.md`
 
+## UI branding
+
+The web UI identifies as **WCSD FOG** via `FOG_NAME` in `packages/web/lib/fog/system.class.php` (navbar, login, browser title, About/version). Upstream credit/donate links stay FOG Project.
+
 ## Rebuild / publish FOS (after editing `funcs.sh`)
 
 ```bash

@@ -32,7 +32,14 @@ echo '<meta charset="utf-8"/>';
 echo '<meta http-equiv="X-UA-Compatible" content="IE=edge"/>';
 echo '<meta name="viewport" content="width=device-width, initial-scale=1"/>';
 echo '<meta name="csrf-token" content="' . htmlspecialchars(CSRF::token(), ENT_QUOTES, 'UTF-8') . '"/>';
-echo '<title>' . $this->pageTitle . '</title>';
+echo '<title>'
+    . htmlspecialchars(FOG_NAME, ENT_QUOTES, 'UTF-8')
+    . (
+        $this->pageTitle
+        ? ' - ' . htmlspecialchars((string)$this->pageTitle, ENT_QUOTES, 'UTF-8')
+        : ''
+    )
+    . '</title>';
 self::$HookManager
     ->processEvent(
         'CSS',
@@ -72,7 +79,7 @@ if (self::$FOGUser->isValid()) {
     echo '<div class="collapse navbar-collapse">';
     echo '<ul class="nav navbar-nav">';
     echo '<a class="navbar-brand" href="../management/index.php?node=home">';
-    echo '<b>FOG</b> Project';
+    echo '<b>' . htmlspecialchars(FOG_NAME, ENT_QUOTES, 'UTF-8') . '</b>';
     echo '</a>';
     self::getSearchForm();
     echo $this->menu;
@@ -144,7 +151,7 @@ if (self::$FOGUser->isValid()) {
     echo '<div class="collapse navbar-collapse">';
     echo '<ul class="nav navbar-nav">';
     echo '<a class="navbar-brand" href="../management/index.php?node=home">';
-    echo '<b>FOG</b> Project';
+    echo '<b>' . htmlspecialchars(FOG_NAME, ENT_QUOTES, 'UTF-8') . '</b>';
     echo '</a>';
     echo '</ul>';
     echo '</div>';
@@ -183,7 +190,7 @@ if (self::$FOGUser->isValid()) {
     echo '<li class="pull-right">';
     echo '<a href="../management/index.php?node=about">';
     echo '<b>';
-    echo _('Version');
+    echo htmlspecialchars(FOG_NAME, ENT_QUOTES, 'UTF-8');
     echo '</b> ';
     echo FOG_VERSION;
     echo '</a>';

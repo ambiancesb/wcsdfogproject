@@ -51,19 +51,19 @@ $devcheck = version_compare($curversion, $devversion, '=');
 $alphacheck = version_compare($curversion, $alphaversion, '=');
 
 if (!$stablecheck && !$devcheck && !$alphacheck) {
-    $result = '<font face="arial" color="red" size="4"><b>You are not running the most current version of FOG!</b></font>'
-    . "<p>You are currently running version: $curversion</p>"
-    . "<p>Latest stable version is " . $stableversion . "</p>"
-    . "<p>Latest dev-branch version is $devversion</p>"
-    . "<p>Latest alpha-branch version is $alphaversion</p>";
+    $result = '<font face="arial" color="red" size="4"><b>You are not running the most current upstream FOG version!</b></font>'
+    . "<p>You are currently running " . FOG_NAME . " version: $curversion</p>"
+    . "<p>Latest upstream stable version is " . $stableversion . "</p>"
+    . "<p>Latest upstream dev-branch version is $devversion</p>"
+    . "<p>Latest upstream alpha-branch version is $alphaversion</p>";
 } else {
-    $result = "<b>Your version of FOG is up to date.</b><br/>";
+    $result = "<b>Your " . FOG_NAME . " build tracks a current upstream FOG version.</b><br/>";
     if ($stablecheck) {
-        $result .= "You're running the latest stable version: " . $stableversion;
+        $result .= "You're aligned with upstream stable: " . $stableversion;
     } elseif ($devcheck) {
-        $result .= "You're running the latest dev-branch version: " . $devversion;
+        $result .= "You're aligned with upstream dev-branch: " . $devversion;
     } else {
-        $result .= "You're running the latest alpha-branch version: " . $alphaversion;
+        $result .= "You're aligned with upstream alpha-branch: " . $alphaversion;
     }
 }
 

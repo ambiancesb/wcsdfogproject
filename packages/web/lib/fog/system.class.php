@@ -53,6 +53,8 @@ class System
     public function __construct()
     {
         self::_versionCompare();
+        // WCSD: product identity for UI chrome (navbar, login, titles)
+        define('FOG_NAME', 'WCSD FOG');
         define('FOG_VERSION', '1.5.10.1903');
         define('FOG_SCHEMA', 274);
         define('FOG_BCACHE_VER', 141);
