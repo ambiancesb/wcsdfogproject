@@ -1028,6 +1028,11 @@ class BootMenu extends FOGBase
                 'value' => 'fdrive='.$nondev,
                 'active' => $nondev,
             ),
+            // WCSD: boot-menu imaging — FOS prompts for target disk
+            array(
+                'value' => 'askdisk=1',
+                'active' => true,
+            ),
             $TaskType->get('kernelArgs'),
             $kargs
         );
@@ -1402,7 +1407,7 @@ class BootMenu extends FOGBase
         try {
             self::$Host->createImagePackage(
                 1,
-                'AutoRegTask',
+                'BootMenuDeploy',
                 $shutdown,
                 $isdebug,
                 -1,
@@ -1717,6 +1722,11 @@ class BootMenu extends FOGBase
                 array(
                     'value' => "fdrive=$fdrive",
                     'active' => self::$Host->get('kernelDevice'),
+                ),
+                // WCSD: boot-menu Deploy Image only — web-queued tasks stay silent
+                array(
+                    'value' => 'askdisk=1',
+                    'active' => (strpos($Task->get('name'), 'BootMenuDeploy') === 0),
                 ),
                 array(
                     'value' => 'hostearly=1',

@@ -21,8 +21,10 @@ Coding Projects/
 ## Imaging policy (short)
 
 1. Never image USB / removable / portable disks.
-2. If Host / Group Primary Disk (or `FOG_NONREG_DEVICE`) is set → image **only** that disk.
-3. Else auto-detect the OS boot disk (EFI BootCurrent/BootOrder → ESP → fallback).
+2. **PXE Deploy Image** (boot menu): FOS prompts for the target disk (`askdisk=1`).
+   This can override Host Primary Disk for that run only. Web-queued tasks stay silent.
+3. Else if Host / Group Primary Disk (or `FOG_NONREG_DEVICE`) is set → image **only** that disk.
+4. Else auto-detect the OS boot disk (EFI BootCurrent/BootOrder → ESP → fallback).
 
 Full decision write-up: `wcsdfos/docs/adr/0008-wcsd-primary-boot-disk-only.md`.
 
@@ -54,7 +56,9 @@ Without GitHub auth, FOG installs from the sibling `wcsdfos/dist` or `WCSD_FOS_D
 
 ## UI: Host Primary Disk
 
-Optional override. Prefer the disk **serial**. Leave empty to use OS boot-disk auto-detection. Setting a USB serial will fail (USB is filtered before match).
+Optional override for **web-queued** and other automatic imaging. Prefer the disk **serial**. Leave empty to use OS boot-disk auto-detection. Setting a USB serial will fail (USB is filtered before match).
+
+Boot-menu **Deploy Image** always offers an interactive disk list in FOS (USB excluded), even when Primary Disk is set.
 
 ## Legacy BIOS
 
